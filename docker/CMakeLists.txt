@@ -1,0 +1,15 @@
+# Wrapper project: builds the untouched upstream CMakeLists.txt (lib + 4 GUI apps)
+# and two headless drivers from this folder.
+cmake_minimum_required(VERSION 3.5)
+project(jvosf_replication)
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/.. upstream)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -mavx")
+find_package(MRPT REQUIRED base gui opengl obs)
+find_package(OpenCV REQUIRED)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/.. ${OpenCV_INCLUDE_DIRS})
+add_executable(VO-SF-ImagePair-Headless vo_sf_imagepair_headless.cpp)
+target_link_libraries(VO-SF-ImagePair-Headless vo_sf_lib)
+add_executable(VO-SF-TUM vo_sf_tum.cpp)
+target_link_libraries(VO-SF-TUM vo_sf_lib)
+set_target_properties(VO-SF-ImagePair-Headless VO-SF-TUM VO-SF-Camera VO-SF-Datasets VO-SF-ImagePair VO-SF-ImageSeq
+  PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
