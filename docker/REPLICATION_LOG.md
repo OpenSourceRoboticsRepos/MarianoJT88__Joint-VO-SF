@@ -85,7 +85,8 @@ Outputs: `/data/ecervera/replication_scratch/MarianoJT88__Joint-VO-SF/out/pairs/
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2017/repos/MarianoJT88__Joint-VO-SF
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/MarianoJT88__Joint-VO-SF.git
+cd MarianoJT88__Joint-VO-SF
 docker build --progress=plain -t osrr/marianojt88__joint-vo-sf:demo .
 docker run --rm --name osrr_jvosf -v $PWD/out:/out osrr/marianojt88__joint-vo-sf:demo                 # bundled pairs
 docker run --rm --name osrr_jvosf -v /path/tum:/data/tum -v $PWD/out:/out osrr/marianojt88__joint-vo-sf:demo \
