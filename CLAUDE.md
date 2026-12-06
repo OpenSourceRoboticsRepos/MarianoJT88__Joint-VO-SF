@@ -48,3 +48,10 @@ docker run --rm --name osrr_jvosf -v /path/tum:/data/tum -v $PWD/out:/out \
 `VO-SF-TUM <seq_dir> <out.txt> [max_frames] [viz_frame] [viz_png]` reads the plain TUM folder layout (no rawlog needed),
 mimics `Datasets::loadFrameAndPoseFromDataset`, initializes with the ground-truth pose, writes `timestamp tx ty tz qx qy qz qw`.
 Ends with `[demo] RESULT: PASS|FAIL`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/marianojt88__joint-vo-sf:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/marianojt88__joint-vo-sf:demo osrr/marianojt88__joint-vo-sf:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
