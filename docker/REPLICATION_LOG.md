@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/CMakeLists.txt, docker/viz_helpers.h, docker/vo_sf_imagepair_headless.cpp, docker/vo_sf_tum.cpp, docker/run_demo.sh, docker/tum_tools/{evaluate_ate.py,evaluate_rpe.py,associate.py}
 base_image: ubuntu:18.04
-gpu_required: no
+gpu_required: "no"
 data: bundled (6 RGB-D pairs in data/); downloaded TUM RGB-D fr3/walking_xyz (530 MB), fr3/walking_static, fr1/desk (each < 600 MB)
 demo: headless scene flow + static/dynamic segmentation on the 6 bundled pairs (PNG panels, ClusterFlow.xml); with --tum, odometry on a TUM sequence evaluated with the TUM ATE / RPE(1 s) tools
 run_command: docker build --progress=plain -t osrr/marianojt88__joint-vo-sf:demo . && docker run --rm --name osrr_jvosf -v $PWD/tum:/data/tum -v $PWD/out:/out osrr/marianojt88__joint-vo-sf:demo /opt/jvosf/docker/run_demo.sh --tum rgbd_dataset_freiburg3_walking_xyz
 result: success
-result_detail: 6/6 bundled pairs segmented (scene flow saved); TUM RPE/s trans/rot vs paper Table II: fr3/walk_xyz 27.95 cm/s 5.20 deg/s (paper 30.4, 5.69), fr3/walk_static 9.29, 1.57 (11.1, 1.83), fr1/desk 3.80, 1.78 (3.79, 1.88); walk_xyz ATE 0.879 m; ~21-30 ms/frame
+result_detail: "6/6 bundled pairs segmented (scene flow saved); TUM RPE/s trans/rot vs paper Table II: fr3/walk_xyz 27.95 cm/s 5.20 deg/s (paper 30.4, 5.69), fr3/walk_static 9.29, 1.57 (11.1, 1.83), fr1/desk 3.80, 1.78 (3.79, 1.88); walk_xyz ATE 0.879 m; ~21-30 ms/frame"
 fixes: MRPT 1.5 via Ubuntu 18.04 apt; wrapper CMake (cmake 3.10, no -S/-B; re-find MRPT/OpenCV for include dirs); headless drivers replacing GUI/keyboard mains with hard-coded paths; TUM runner reading plain TUM png folders instead of MRPT .rawlog (rawlog download page needed by the upstream runner); Xvfb for the CDisplayWindow3D member of VO_SF; TUM eval scripts from a GitHub mirror (svncvpr.in.tum.de dead)
 image_size: 1.15 GB
 build_minutes: 3
 work_minutes: 60
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
